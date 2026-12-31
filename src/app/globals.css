@@ -246,3 +246,8 @@ main#conteudo { min-height: 60vh; }
 .admin-nav a, .admin-nav .link-button { color: #fff; text-decoration: none; padding-block: 0.5rem; }
 .admin-nav a:hover, .admin-nav .link-button:hover { text-decoration: underline; }
 .admin > main { width: min(100% - 2.5rem, 76rem); margin-inline: auto; padding-block: 2rem 5rem; }
+details.stack:not([open]) { display: block; }
+summary { cursor: pointer; padding-block: 0.5rem; }
+.whatsapp-qr { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; }
+.whatsapp-qr img { border: 1px solid var(--line); border-radius: var(--radius); }
+.whatsapp-qr .steps { flex: 1 1 16rem; }
