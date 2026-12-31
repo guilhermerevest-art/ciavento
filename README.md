@@ -28,6 +28,8 @@ Cada mudança que entra na `main` é publicada. No fim do build, `scripts/releas
 
 Variáveis do projeto, só no ambiente Production: `DATABASE_URL`, `APP_URL` e, na primeira publicação, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. Apague as duas últimas depois de entrar no admin.
 
+Para conectar o WhatsApp, inclua também `EVOLUTION_URL` e `EVOLUTION_API_KEY` (veja `.env.example`) e publique de novo. O servidor da Evolution precisa ser acessível pela internet, de preferência com HTTPS.
+
 ## Publicar em um servidor com Docker
 
 Com o `.env` preenchido no servidor, e `APP_URL` com o endereço `https://` do site:
@@ -46,6 +48,7 @@ O site atende em `127.0.0.1:3000`. Coloque um proxy com HTTPS na frente, que rep
 - **Entrega**: o cliente faz o pedido, a loja informa o frete no admin e só então o cliente paga.
 - **Estoque**: baixa quando o pedido é feito e volta quando é cancelado.
 - **Orçamento**: o valor só muda enquanto a ordem está em análise, para o cliente aprovar exatamente o que viu.
+- **WhatsApp**: em **Admin > WhatsApp**, o site cria a instância na Evolution e mostra o QR code. Por enquanto ele só conecta o número, sem enviar mensagens.
 - **Senhas**: o site não envia e-mail. Em **Admin > Clientes**, a loja gera um link de uso único para o cliente criar ou trocar a senha.
 
 As etapas de pedidos e ordens de serviço ficam em `src/lib/status.ts`, e as regras em `src/services`.

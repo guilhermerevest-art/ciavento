@@ -18,6 +18,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <Link href="/admin/pedidos">Pedidos</Link>
           <Link href="/admin/produtos">Produtos</Link>
           <Link href="/admin/clientes">Clientes</Link>
+          <Link href="/admin/whatsapp">WhatsApp</Link>
           <Link href="/admin/loja">Dados da loja</Link>
         </nav>
         <div className="admin-nav-end">
