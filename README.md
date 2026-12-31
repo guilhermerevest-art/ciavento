@@ -10,7 +10,7 @@ Feito com Next.js, TypeScript, PostgreSQL e Drizzle.
 
 ## Rodar no computador
 
-Precisa de Node 22 ou mais novo e de um PostgreSQL.
+Precisa de Node 22 e de um PostgreSQL.
 
 1. `npm install`
 2. Copie `.env.example` para `.env` e preencha `DATABASE_URL` e `APP_URL`. O `.env` nunca vai para o GitHub.
@@ -21,6 +21,12 @@ Precisa de Node 22 ou mais novo e de um PostgreSQL.
 `npm run db:demo` cria produtos de exemplo, só para desenvolvimento.
 
 Depois do primeiro acesso, preencha **Admin > Dados da loja** com WhatsApp, endereço, horário e chave Pix.
+
+## Publicar na Vercel
+
+Cada mudança que entra na `main` é publicada. No fim do build, `scripts/release.ts` cria ou atualiza as tabelas e, se ainda não houver nenhum administrador, cria o primeiro com `ADMIN_EMAIL` e `ADMIN_PASSWORD`. Se o banco falhar, a versão anterior continua no ar.
+
+Variáveis do projeto, só no ambiente Production: `DATABASE_URL`, `APP_URL` e, na primeira publicação, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. Apague as duas últimas depois de entrar no admin.
 
 ## Publicar em um servidor com Docker
 
