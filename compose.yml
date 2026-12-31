@@ -1,0 +1,13 @@
+services:
+  site:
+    build: { context: ., target: site }
+    env_file: .env
+    # Só aceita conexões da própria máquina: coloque um proxy com HTTPS (Caddy, Nginx, Traefik) na frente.
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+
+  # Tarefas avulsas: docker compose run --rm tarefas npm run db:migrate
+  tarefas:
+    build: { context: ., target: build }
+    env_file: .env
+    profiles: [tarefas]
