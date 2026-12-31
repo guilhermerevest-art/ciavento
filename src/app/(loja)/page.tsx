@@ -20,7 +20,7 @@ export default async function Home() {
             <h1>Um ventilador novo, ou o seu girando de novo.</h1>
             <p>Vendemos, consertamos e fazemos a manutenção. Você compra pelo site e acompanha o conserto passo a passo.</p>
             <div className="row">
-              <Link href="/produtos" className="button button-sun">Ver ventiladores</Link>
+              <Link href="/produtos" className="button">Ver ventiladores</Link>
               <Link href="/servicos" className="button button-outline">Pedir um conserto</Link>
             </div>
           </div>
