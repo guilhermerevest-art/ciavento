@@ -7,8 +7,8 @@ type Env = Record<string, string | undefined>;
 export function readAdminEnv(env: Env) {
   const email = env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = env.ADMIN_PASSWORD;
-  if (!email?.includes("@") || !password || password.length < 10)
-    throw new Error("Defina ADMIN_EMAIL e ADMIN_PASSWORD (mínimo de 10 caracteres).");
+  if (!email?.includes("@")) throw new Error("ADMIN_EMAIL está vazio ou não é um e-mail.");
+  if (!password || password.length < 10) throw new Error("ADMIN_PASSWORD precisa de pelo menos 10 caracteres.");
   return { email, password, name: env.ADMIN_NAME || "Administrador" };
 }
 

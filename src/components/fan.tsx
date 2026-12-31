@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const BLADE = "M-6,-16 C-34,-44 -46,-96 -20,-132 C2,-152 44,-140 54,-112 C62,-82 34,-46 10,-14 Z";
+// Mesma pá da logo, centrada na origem.
+const BLADE = "M-6-120C27-232 122-312 207-312C267-310 322-288 369-260C247-262 122-215 52-108A119 119 0 0 0-6-120Z";
 
 export function FanDrawing({ bladesRef }: { bladesRef?: React.Ref<SVGGElement> }) {
   return (
     <svg viewBox="-170 -170 340 340" className="fan" aria-hidden="true">
       <circle r="160" className="fan-back" />
       <g ref={bladesRef} className="fan-blades">
-        {[0, 120, 240].map((angle) => (
-          <path key={angle} d={BLADE} transform={`rotate(${angle})`} />
+        {[0, 90, 180, 270].map((angle) => (
+          <path key={angle} d={BLADE} transform={`rotate(${angle}) scale(0.33)`} />
         ))}
       </g>
       <g className="fan-grille">

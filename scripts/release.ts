@@ -14,7 +14,9 @@ async function main() {
   // As migrações rodam em uma transação: se uma falhar, nada muda e a publicação é interrompida.
   await migrate(db, { migrationsFolder: "drizzle" });
   console.log("Banco atualizado.");
-  console.log(`Administrador: ${await ensureFirstAdmin(db, process.env)}.`);
+  // Um dado de admin errado não impede a publicação: a loja continua no ar e o acesso é criado na próxima.
+  const admin = await ensureFirstAdmin(db, process.env).catch((error: Error) => `NÃO CRIADO. ${error.message}`);
+  console.log(`Administrador: ${admin}`);
   const { rows } = await db.execute<{ ssl: boolean }>(sql`select ssl from pg_stat_ssl where pid = pg_backend_pid()`);
   if (!rows[0]?.ssl) console.warn("ATENÇÃO: a conexão com o banco não usa TLS. Os dados trafegam sem criptografia.");
 }

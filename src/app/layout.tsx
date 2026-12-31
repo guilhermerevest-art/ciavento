@@ -6,8 +6,8 @@ import { appUrl } from "@/lib/store";
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl()),
-  title: { default: "Ciavento | Ventiladores, assistência e manutenção", template: "%s | Ciavento" },
-  description: "Venda de ventiladores, assistência técnica e manutenção. Compre pelo site e acompanhe seu conserto.",
+  title: { default: "Cia do Vento | Ventiladores, assistência e manutenção", template: "%s | Cia do Vento" },
+  description: "Venda de ventiladores e exaustores, assistência técnica e manutenção. Compre pelo site e acompanhe seu conserto.",
 };
 
 // Todas as páginas dependem do banco ou da sessão.

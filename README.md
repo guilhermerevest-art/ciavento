@@ -1,4 +1,4 @@
-# Ciavento
+# Cia do Vento
 
 Site de uma loja de ventiladores, com três partes:
 

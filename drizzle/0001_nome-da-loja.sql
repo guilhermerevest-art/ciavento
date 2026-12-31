@@ -1,0 +1,1 @@
+ALTER TABLE "store_settings" ALTER COLUMN "name" SET DEFAULT 'Cia do Vento';

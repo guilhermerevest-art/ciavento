@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Logo } from "@/components/logo";
 import { getUser } from "@/lib/auth";
 import { readCart } from "@/lib/cart";
 import { whatsappUrl } from "@/lib/format";
@@ -14,7 +15,7 @@ export default async function StoreLayout({ children }: { children: ReactNode })
       <a href="#conteudo" className="skip">Pular para o conteúdo</a>
       <header className="site-header">
         <div className="wrap">
-          <Link href="/" className="logo">{store.name}</Link>
+          <Link href="/" className="logo"><Logo label={`${store.name}, página inicial`} /></Link>
           <nav aria-label="Principal">
             <Link href="/produtos">Produtos</Link>
             <Link href="/servicos">Assistência</Link>
@@ -31,8 +32,8 @@ export default async function StoreLayout({ children }: { children: ReactNode })
       <footer className="site-footer">
         <div className="wrap">
           <div>
-            <p className="logo">{store.name}</p>
-            <p>Venda, assistência técnica e manutenção de ventiladores.</p>
+            <Logo label={store.name} />
+            <p>Qualidade que gira com você.</p>
           </div>
           {(store.address || store.hours) && (
             <div>

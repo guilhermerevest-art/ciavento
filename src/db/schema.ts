@@ -166,7 +166,7 @@ export const storeSettings = pgTable(
   "store_settings",
   {
     id: integer("id").primaryKey().default(1),
-    name: text("name").notNull().default("Ciavento"),
+    name: text("name").notNull().default("Cia do Vento"),
     whatsapp: text("whatsapp").notNull().default(""),
     email: text("email").notNull().default(""),
     address: text("address").notNull().default(""),
