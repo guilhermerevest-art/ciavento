@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, test } from "vitest";
 import { getDb, orders, products, serviceEvents, serviceOrders, users } from "@/db";
 import { createPasswordLink, login, redeemPasswordLink, register } from "@/services/accounts";
+import { ensureFirstAdmin } from "@/services/admin";
 import { changeOrderStatus, createOrder, setShipping } from "@/services/orders";
 import { answerQuote, createServiceOrder, updateServiceOrder } from "@/services/service-orders";
 
@@ -106,5 +107,14 @@ describe("contas", () => {
   test("bloqueia depois de muitas senhas erradas", async () => {
     for (let i = 0; i < 8; i++) await expect(login(db, "ana@teste.local", "errada", "2.2.2.2")).rejects.toThrow(/conferem/);
     await expect(login(db, "ana@teste.local", "senha-da-ana", "2.2.2.2")).rejects.toThrow(/Muitas/);
+  });
+
+  test("cria só o primeiro administrador na publicação", async () => {
+    const env = { ADMIN_EMAIL: "Dono@teste.local", ADMIN_PASSWORD: "senha-do-dono-1" };
+    expect(await ensureFirstAdmin(db, {})).toBe("faltam dados");
+    await expect(ensureFirstAdmin(db, { ...env, ADMIN_PASSWORD: "curta" })).rejects.toThrow(/10 caracteres/);
+    expect(await ensureFirstAdmin(db, env)).toBe("criado");
+    expect(await ensureFirstAdmin(db, { ...env, ADMIN_PASSWORD: "outra-senha-123" })).toBe("existe");
+    expect((await login(db, "dono@teste.local", "senha-do-dono-1", "3.3.3.3")).role).toBe("admin");
   });
 });
